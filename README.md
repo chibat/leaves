@@ -2,18 +2,18 @@
 
 # Leaves
 
-Leaves is a Markdown microblog built with Astro and Preact. The web application
+Leaves is a Markdown microblog built with TanStack Start and React. The web application
 runs on Cloudflare Workers and uses Supabase for storage and Google OAuth for
 sign-in.
 
 Source code for <https://leaves.chiba.dev/>.
 
-Pages and API endpoints use Astro's file-based routing under `src/pages/`.
-Interactive Preact components are rendered as Astro islands; page data needed
-for the initial post lists is loaded on the server and included in the HTML.
-Application code is organized under `src/`: shared UI in `components/`,
-interactive islands in `islands/`, browser code in `client/`, and server/data
-code in `server/`. The `~` import alias points to `src/`.
+Pages and HTTP endpoints use TanStack Router's file-based routing under
+`src/routes/`. Route loaders fetch initial data on the server, and TanStack
+Start server functions provide type-safe application requests without a
+separate RPC framework. Shared React UI is in `components/`, browser code is
+in `client/`, and server/data code is in `server/`. The `~` import alias points
+to `src/`.
 
 ## Development
 
@@ -21,7 +21,7 @@ code in `server/`. The `~` import alias points to `src/`.
 2. Copy `.example.env` to `.env` and fill in the Google OAuth and Supabase
    settings.
 3. Add `http://localhost:8000/callback` as an authorized redirect URI for the
-   Google OAuth client, then run `npm run dev` to start the local Astro
+   Google OAuth client, then run `npm run dev` to start the local TanStack Start
    development server at <http://localhost:8000>.
 4. Run `npm test`, `npm run check`, and `npm run build` before deploying.
 
@@ -59,8 +59,8 @@ npm publish --access public
 
 - <https://supabase.com/docs/guides/database>
 - <https://getbootstrap.com/docs/5.2/getting-started/introduction/>
-- <https://astro.build/>
-- <https://preactjs.com/>
+- <https://tanstack.com/start>
+- <https://react.dev/>
 
 -------
 ```

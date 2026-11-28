@@ -2,7 +2,7 @@
 /node_modules/
 /dist/
 /cli-package/cli.js
-/.astro/
+/.tanstack/
 /.wrangler/
 /.dev.vars
 /static/build.txt

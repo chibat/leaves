@@ -8,7 +8,7 @@ import {
 } from "./db.ts";
 import type { getSession } from "./auth.ts";
 import { render } from "./markdown.ts";
-import type { GetPostsOutput } from "./trpc/procedures/getPosts.ts";
+import type { PagePost } from "~/common/types.ts";
 
 type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>;
 
@@ -22,7 +22,7 @@ type PagePostQuery = {
 export async function getPagePosts(
   session: Session | undefined,
   query: PagePostQuery = {},
-): Promise<GetPostsOutput[]> {
+): Promise<PagePost[]> {
   let posts;
   if (query.userId) {
     posts = await selectUserPost({

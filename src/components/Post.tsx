@@ -1,22 +1,26 @@
-import { trpc } from "~/client/trpc.ts";
-import { useState } from "preact/hooks";
-import { useSignal } from "@preact/signals";
+import { useState } from "react";
+import { Link, useNavigate } from "@tanstack/react-router";
 import { LikeUsersModal } from "~/components/LikeUsersModal.tsx";
-import { GetPostsOutput } from "~/server/trpc/procedures/getPosts.ts";
+import type { PagePost } from "~/common/types.ts";
+import { cancelLike, createLike, deletePost } from "~/server/functions.ts";
 
-export default function Post(props: { post: GetPostsOutput; userId?: number }) {
-  const post = useSignal(props.post);
+export default function Post(props: { post: PagePost; userId?: number }) {
+  const [post, setPost] = useState(props.post);
+  const [modal, setModal] = useState(false);
+  const [error, setError] = useState<string>();
+  const navigate = useNavigate();
   const now = new Date();
-  const createdDate = new Date(post.value.created_at);
-  const updatedDate = new Date(post.value.updated_at);
+  const createdDate = new Date(post.created_at);
+  const updatedDate = new Date(post.updated_at);
 
-  const [modal, setModal] = useState<boolean>(false);
-  const [selectedPostId, setSelectedPostId] = useState<number>();
-
-  async function deletePost(postId: number) {
-    if (confirm("Delete the post?")) {
-      await trpc.deletePost.mutate({ postId });
-      location.reload();
+  async function removePost() {
+    if (!confirm("Delete the post?")) return;
+    try {
+      await deletePost({ data: { postId: post.id } });
+      await navigate({ to: "/" });
+    } catch (cause) {
+      console.error("Could not delete post.", cause);
+      setError("Could not delete post. Please try again.");
     }
   }
 
@@ -25,162 +29,150 @@ export default function Post(props: { post: GetPostsOutput; userId?: number }) {
       location.href = "/auth";
       return;
     }
-    await trpc.createLike.mutate({ postId: post.value.id });
-    post.value = { ...post.value, liked: true, likes: post.value.likes + 1 };
+    try {
+      await createLike({ data: { postId: post.id } });
+      setPost((value) => ({
+        ...value,
+        liked: true,
+        likes: String(Number(value.likes) + 1),
+      }));
+    } catch (cause) {
+      console.error("Could not like post.", cause);
+      setError("Could not update like. Please try again.");
+    }
   }
 
-  async function cancelLike() {
-    await trpc.cancelLike.mutate({ postId: post.value.id });
-    post.value = { ...post.value, liked: false, likes: post.value.likes - 1 };
-  }
-
-  function openModal(postId: number) {
-    setSelectedPostId(postId);
-    setModal(true);
+  async function cancelLikePost() {
+    try {
+      await cancelLike({ data: { postId: post.id } });
+      setPost((value) => ({
+        ...value,
+        liked: false,
+        likes: String(Math.max(0, Number(value.likes) - 1)),
+      }));
+    } catch (cause) {
+      console.error("Could not remove like.", cause);
+      setError("Could not update like. Please try again.");
+    }
   }
 
   return (
     <>
-      <div class="card mb-3 postCard" key={post.value.id}>
-        <div class="card-header bg-transparent d-flex justify-content-between">
+      <div className="card mb-3 postCard">
+        <div className="card-header bg-transparent d-flex justify-content-between">
           <div>
             <img
-              src={post.value.picture!}
+              src={post.picture ?? ""}
               alt="mdo"
               width="32"
               height="32"
-              class="rounded-circle"
-              referrerpolicy="no-referrer"
+              className="rounded-circle"
+              referrerPolicy="no-referrer"
             />
             <a
-              href={`/users/${post.value.account ?? post.value.user_id}`}
-              class="ms-2 noDecoration"
+              href={`/users/${post.account ?? post.user_id}`}
+              className="ms-2 noDecoration"
             >
-              {post.value.name}
+              {post.name}
             </a>
           </div>
           <div>
-            <a
-              href={`/posts/${post.value.id}`}
-              class="ms-2 noDecoration"
+            <Link
+              to="/posts/$postId"
+              params={{ postId: String(post.id) }}
+              className="ms-2 noDecoration"
               title={`Created at: ${createdDate.toLocaleString()} , Updated at: ${updatedDate.toLocaleString()}`}
             >
               {formatDate(now, updatedDate)}
-            </a>
+            </Link>
           </div>
         </div>
-        <div class="card-body">
-          {post.value.draft &&
-            (
-              <span class="badge bg-danger mb-2">
-                🔒 PRIVATE
-              </span>
-            )}
+        <div className="card-body">
+          {error && <div className="alert alert-danger" role="alert">{error}</div>}
+          {post.draft && <span className="badge bg-danger mb-2">🔒 PRIVATE</span>}
           <div
-            class="markdown-body"
-            dangerouslySetInnerHTML={{
-              __html: post.value.source,
-            }}
-          >
-          </div>
-          <div class="d-flex justify-content-between">
+            className="markdown-body"
+            dangerouslySetInnerHTML={{ __html: post.source }}
+          />
+          <div className="d-flex justify-content-between">
             <div>
               <a
-                class="btn btn-outline-secondary btn-sm"
-                href={props.userId
-                  ? `/posts/${post.value.id}#comment`
-                  : "/auth"}
+                className="btn btn-outline-secondary btn-sm"
+                href={props.userId ? `/posts/${post.id}#comment` : "/auth"}
               >
                 Comment
               </a>
-              {BigInt(post.value.comments) > 0 &&
-                (
-                  <a class="ms-2 noDecoration" href={`/posts/${post.value.id}`}>
-                    {post.value.comments}{" "}
-                    Comment{post.value.comments === 1 ? "" : "s"}
-                  </a>
-                )}
-              {props.userId && post.value.liked &&
-                (
-                  <img
-                    src="/assets/img/heart-fill.svg"
-                    alt="Edit"
-                    width="20"
-                    height="20"
-                    onClick={() => cancelLike()}
-                    class="ms-3"
-                    style={{ cursor: "pointer" }}
-                  />
-                )}
-              {!post.value.liked &&
-                (
-                  <img
-                    src="/assets/img/heart.svg"
-                    alt="Edit"
-                    width="20"
-                    height="20"
-                    onClick={() => like()}
-                    class="ms-3"
-                    style={{ cursor: "pointer" }}
-                  />
-                )}
-              {BigInt(post.value.likes) > 0n &&
-                (
-                  <span
-                    class="noDecoration ms-2"
-                    onClick={() => openModal(post.value.id)}
-                    style={{ cursor: "pointer" }}
-                  >
-                    {post.value.likes} Like{post.value.likes === 1 ? "" : "s"}
-                  </span>
-                )}
-            </div>
-            {props.userId === post.value.user_id &&
-              (
-                <div>
-                  <a
-                    href={void (0)}
-                    class="me-2"
-                    style={{ cursor: "pointer" }}
-                    onClick={() => deletePost(post.value.id)}
-                  >
-                    <img
-                      src="/assets/img/trash-fill.svg"
-                      alt="Delete"
-                      width="20"
-                      height="20"
-                    >
-                    </img>
-                  </a>
-                  <a href={`/posts/${post.value.id}/edit`}>
-                    <img
-                      src="/assets/img/pencil-fill.svg"
-                      alt="Edit"
-                      width="20"
-                      height="20"
-                    >
-                    </img>
-                  </a>
-                </div>
+              {BigInt(post.comments) > 0n && (
+                <Link
+                  className="ms-2 noDecoration"
+                  to="/posts/$postId"
+                  params={{ postId: String(post.id) }}
+                >
+                  {post.comments} Comment{String(post.comments) === "1" ? "" : "s"}
+                </Link>
               )}
+              {props.userId && post.liked && (
+                <img
+                  src="/assets/img/heart-fill.svg"
+                  alt="Unlike"
+                  width="20"
+                  height="20"
+                  onClick={cancelLikePost}
+                  className="ms-3"
+                  style={{ cursor: "pointer" }}
+                />
+              )}
+              {!post.liked && (
+                <img
+                  src="/assets/img/heart.svg"
+                  alt="Like"
+                  width="20"
+                  height="20"
+                  onClick={like}
+                  className="ms-3"
+                  style={{ cursor: "pointer" }}
+                />
+              )}
+              {BigInt(post.likes) > 0n && (
+                <span
+                  className="noDecoration ms-2"
+                  onClick={() => setModal(true)}
+                  style={{ cursor: "pointer" }}
+                >
+                  {post.likes} Like{String(post.likes) === "1" ? "" : "s"}
+                </span>
+              )}
+            </div>
+            {props.userId === post.user_id && (
+              <div>
+                <button
+                  type="button"
+                  className="btn btn-link p-0 me-2"
+                  onClick={removePost}
+                  aria-label="Delete post"
+                >
+                  <img src="/assets/img/trash-fill.svg" alt="" width="20" height="20" />
+                </button>
+                <Link
+                  to="/posts/$postId/edit"
+                  params={{ postId: String(post.id) }}
+                >
+                  <img src="/assets/img/pencil-fill.svg" alt="Edit" width="20" height="20" />
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </div>
-      {modal && selectedPostId && (
-        <LikeUsersModal postId={selectedPostId} setModal={setModal} />
-      )}
+      {modal && <LikeUsersModal postId={post.id} setModal={setModal} />}
     </>
   );
 }
 
 function formatDate(now: Date, date: Date) {
-  if (
-    now.getFullYear() === date.getFullYear() &&
-    now.getMonth() === date.getMonth() &&
-    now.getDate() === date.getDate()
-  ) {
-    return date.toLocaleTimeString();
-  } else {
-    return date.toLocaleDateString();
-  }
+  return now.getFullYear() === date.getFullYear() &&
+      now.getMonth() === date.getMonth() &&
+      now.getDate() === date.getDate()
+    ? date.toLocaleTimeString()
+    : date.toLocaleDateString();
 }

@@ -1,40 +1,60 @@
-import { trpc } from "./trpc.ts";
-import { bind } from "mousetrap";
-import { navigate } from "astro:transitions/client";
+import { bind, unbind } from "mousetrap";
+import { getAppSession } from "~/server/functions.ts";
 
-export function shortcut() {
+type ShortcutPath =
+  | "/search"
+  | "/posts/new"
+  | "/shortcuts"
+  | "/about"
+  | "/"
+  | "/notification"
+  | "/likes"
+  | "/following";
+
+const shortcuts = [
+  "/", "n", "?", ".", "g a", "g h", "g n", "g l", "g f", "g p",
+];
+
+export function shortcut(
+  navigate: (path: ShortcutPath) => void,
+  navigateProfile: (path: string) => void,
+) {
   bind("/", () => {
-    void navigate("/search");
+    navigate("/search");
   });
   bind("n", () => {
-    void navigate("/posts/new");
+    navigate("/posts/new");
   });
   bind("?", () => {
-    void navigate("/shortcuts");
+    navigate("/shortcuts");
   });
   bind(".", () => {
     window.scroll({ top: 0, behavior: "smooth" });
   });
   bind("g a", () => {
-    void navigate("/about");
+    navigate("/about");
   });
   bind("g h", () => {
-    void navigate("/");
+    navigate("/");
   });
   bind("g n", () => {
-    void navigate("/notification");
+    navigate("/notification");
   });
   bind("g l", () => {
-    void navigate("/likes");
+    navigate("/likes");
   });
   bind("g f", () => {
-    void navigate("/following");
+    navigate("/following");
   });
   bind("g p", () => {
-    trpc.getSession.query().then((session) => {
+    void getAppSession().then((session) => {
       if (session?.user.id) {
-        void navigate(`/users/${session.user.account ?? session.user.id}`);
+        navigateProfile(`/users/${session.user.account ?? session.user.id}`);
       }
+    }).catch((error: unknown) => {
+      console.error("Could not load the current user profile.", error);
     });
   });
+
+  return () => shortcuts.forEach((key) => unbind(key));
 }

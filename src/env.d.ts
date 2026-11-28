@@ -1,10 +1,4 @@
-/// <reference types="astro/client" />
-
-declare namespace App {
-  interface Locals {
-    cfContext: ExecutionContext;
-  }
-}
+/// <reference types="vite/client" />
 
 declare module "cloudflare:workers" {
   export const env: {

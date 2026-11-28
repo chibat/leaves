@@ -27,15 +27,13 @@ export type UserViewType = {
   account: string | null;
 };
 
-const supabaseClientKey = Symbol("supabase-client");
+let supabaseClient: SupabaseClient<Database> | undefined;
 const supabase = new Proxy({} as SupabaseClient<Database>, {
   get(_target, property) {
-    const client = env.getRequestValue(supabaseClientKey, () =>
-      createClient<Database>(
+    const client = supabaseClient ??= createClient<Database>(
         "https://" + env.get("SUPABASE_HOST"),
         env.get("SUPABASE_SERVICE_ROLE_KEY"),
-      )
-    );
+      );
     const value = Reflect.get(client, property, client);
     return typeof value === "function" ? value.bind(client) : value;
   },
