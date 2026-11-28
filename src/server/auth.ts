@@ -1,5 +1,6 @@
-import { AppUser, insertSession, selectSession } from "~/server/db.ts";
-import { env } from "~/server/env.ts";
+import { insertSession, selectSession } from "./db.ts";
+import type { AppUser } from "./db.ts";
+import { env } from "./env.ts";
 
 export type SessionType = { id: string; user: AppUser };
 export async function getSession(req: Request) {

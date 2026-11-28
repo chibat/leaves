@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { PAGE_ROWS } from "~/common/constants.ts";
-import * as env from "~/server/env.ts";
-import { Database } from "~/server/database.types.ts";
+import { PAGE_ROWS } from "../common/constants.ts";
+import * as env from "./env.ts";
+import type { Database } from "./database.types.ts";
 
 export type AppUser = Database["public"]["Tables"]["app_user"]["Row"];
 export type PostViewTypeA = Database["public"]["Views"]["post_view"]["Row"];

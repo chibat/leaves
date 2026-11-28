@@ -2,9 +2,9 @@
 /node_modules/
 /dist/
 /cli-package/cli.js
-/.astro/
 /.wrangler/
 /.dev.vars
 /static/build.txt
+/static/remix-runtime.js
 *.gz
 _fresh/

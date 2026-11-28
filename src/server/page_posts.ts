@@ -8,7 +8,21 @@ import {
 } from "./db.ts";
 import type { getSession } from "./auth.ts";
 import { render } from "./markdown.ts";
-import type { GetPostsOutput } from "./trpc/procedures/getPosts.ts";
+
+export type GetPostsOutput = {
+  id: number;
+  user_id: number;
+  source: string;
+  updated_at: string;
+  created_at: string;
+  comments: number;
+  name: string;
+  picture: string | null;
+  likes: number;
+  liked: boolean;
+  draft: boolean;
+  account: string | null;
+};
 
 type Session = NonNullable<Awaited<ReturnType<typeof getSession>>>;
 
