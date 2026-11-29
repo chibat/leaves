@@ -2,7 +2,7 @@ import { createFileRoute, notFound, redirect } from "@tanstack/react-router";
 import PostEdit from "~/components/PostEdit.tsx";
 import { getEditPostPage } from "~/server/functions.ts";
 
-export const Route = createFileRoute("/posts/$postId/edit")({
+export const Route = createFileRoute("/posts/$postId_/edit")({
   loader: async ({ context, params }) => {
     if (!context.session) throw redirect({ to: "/" });
     const postId = Number(params.postId);

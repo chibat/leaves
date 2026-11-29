@@ -30,7 +30,7 @@ import { Route as SitemapIndexRouteImport } from './routes/sitemap.index'
 import { Route as SitemapUserIdRouteImport } from './routes/sitemap.$userId'
 import { Route as UsersUserIdRouteImport } from './routes/users.$userId'
 import { Route as ApiCliSearchRouteImport } from './routes/api.cli.search'
-import { Route as PostsPostIdEditRouteImport } from './routes/posts.$postId.edit'
+import { Route as PostsPostIdEditRouteImport } from './routes/posts.$postId_.edit'
 import { Route as UsersUserIdRssRouteImport } from './routes/users.$userId.rss'
 import { Route as ApiCliPostsPostIdRouteImport } from './routes/api.cli.posts.$postId'
 
@@ -140,9 +140,9 @@ const ApiCliSearchRoute = ApiCliSearchRouteImport.update({
   getParentRoute: () => rootRouteImport,
 } as any)
 const PostsPostIdEditRoute = PostsPostIdEditRouteImport.update({
-  id: '/edit',
-  path: '/edit',
-  getParentRoute: () => PostsPostIdRoute,
+  id: '/posts/$postId_/edit',
+  path: '/posts/$postId/edit',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const UsersUserIdRssRoute = UsersUserIdRssRouteImport.update({
   id: '/rss',
@@ -171,7 +171,7 @@ export interface FileRoutesByFullPath {
   '/signout': typeof SignoutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/posts/$postId': typeof PostsPostIdRouteWithChildren
+  '/posts/$postId': typeof PostsPostIdRoute
   '/posts/new': typeof PostsNewRoute
   '/sitemap/$userId': typeof SitemapUserIdRoute
   '/users/$userId': typeof UsersUserIdRouteWithChildren
@@ -197,7 +197,7 @@ export interface FileRoutesByTo {
   '/signout': typeof SignoutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/posts/$postId': typeof PostsPostIdRouteWithChildren
+  '/posts/$postId': typeof PostsPostIdRoute
   '/posts/new': typeof PostsNewRoute
   '/sitemap/$userId': typeof SitemapUserIdRoute
   '/users/$userId': typeof UsersUserIdRouteWithChildren
@@ -224,13 +224,13 @@ export interface FileRoutesById {
   '/signout': typeof SignoutRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/terms': typeof TermsRoute
-  '/posts/$postId': typeof PostsPostIdRouteWithChildren
+  '/posts/$postId': typeof PostsPostIdRoute
   '/posts/new': typeof PostsNewRoute
   '/sitemap/$userId': typeof SitemapUserIdRoute
   '/users/$userId': typeof UsersUserIdRouteWithChildren
   '/sitemap/': typeof SitemapIndexRoute
   '/api/cli/search': typeof ApiCliSearchRoute
-  '/posts/$postId/edit': typeof PostsPostIdEditRoute
+  '/posts/$postId_/edit': typeof PostsPostIdEditRoute
   '/users/$userId/rss': typeof UsersUserIdRssRoute
   '/api/cli/posts/$postId': typeof ApiCliPostsPostIdRoute
 }
@@ -310,7 +310,7 @@ export interface FileRouteTypes {
     | '/users/$userId'
     | '/sitemap/'
     | '/api/cli/search'
-    | '/posts/$postId/edit'
+    | '/posts/$postId_/edit'
     | '/users/$userId/rss'
     | '/api/cli/posts/$postId'
   fileRoutesById: FileRoutesById
@@ -331,12 +331,13 @@ export interface RootRouteChildren {
   SignoutRoute: typeof SignoutRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TermsRoute: typeof TermsRoute
-  PostsPostIdRoute: typeof PostsPostIdRouteWithChildren
+  PostsPostIdRoute: typeof PostsPostIdRoute
   PostsNewRoute: typeof PostsNewRoute
   SitemapUserIdRoute: typeof SitemapUserIdRoute
   UsersUserIdRoute: typeof UsersUserIdRouteWithChildren
   SitemapIndexRoute: typeof SitemapIndexRoute
   ApiCliSearchRoute: typeof ApiCliSearchRoute
+  PostsPostIdEditRoute: typeof PostsPostIdEditRoute
   ApiCliPostsPostIdRoute: typeof ApiCliPostsPostIdRoute
 }
 
@@ -489,12 +490,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiCliSearchRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/posts/$postId/edit': {
-      id: '/posts/$postId/edit'
-      path: '/edit'
+    '/posts/$postId_/edit': {
+      id: '/posts/$postId_/edit'
+      path: '/posts/$postId/edit'
       fullPath: '/posts/$postId/edit'
       preLoaderRoute: typeof PostsPostIdEditRouteImport
-      parentRoute: typeof PostsPostIdRoute
+      parentRoute: typeof rootRouteImport
     }
     '/users/$userId/rss': {
       id: '/users/$userId/rss'
@@ -512,18 +513,6 @@ declare module '@tanstack/react-router' {
     }
   }
 }
-
-interface PostsPostIdRouteChildren {
-  PostsPostIdEditRoute: typeof PostsPostIdEditRoute
-}
-
-const PostsPostIdRouteChildren: PostsPostIdRouteChildren = {
-  PostsPostIdEditRoute: PostsPostIdEditRoute,
-}
-
-const PostsPostIdRouteWithChildren = PostsPostIdRoute._addFileChildren(
-  PostsPostIdRouteChildren,
-)
 
 interface UsersUserIdRouteChildren {
   UsersUserIdRssRoute: typeof UsersUserIdRssRoute
@@ -553,12 +542,13 @@ const rootRouteChildren: RootRouteChildren = {
   SignoutRoute: SignoutRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TermsRoute: TermsRoute,
-  PostsPostIdRoute: PostsPostIdRouteWithChildren,
+  PostsPostIdRoute: PostsPostIdRoute,
   PostsNewRoute: PostsNewRoute,
   SitemapUserIdRoute: SitemapUserIdRoute,
   UsersUserIdRoute: UsersUserIdRouteWithChildren,
   SitemapIndexRoute: SitemapIndexRoute,
   ApiCliSearchRoute: ApiCliSearchRoute,
+  PostsPostIdEditRoute: PostsPostIdEditRoute,
   ApiCliPostsPostIdRoute: ApiCliPostsPostIdRoute,
 }
 export const routeTree = rootRouteImport
