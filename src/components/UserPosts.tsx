@@ -83,7 +83,6 @@ export default function UserPosts(props: {
             {followers} Follower{followers === "1" ? "" : "s"}
           </button>
         ))}
-        {props.loginUserId === props.pageUserId && <a className="noDecoration" href="/likes">Likes</a>}
       </div>
       {followingModal && <FollowingUsersModal userId={props.pageUserId} setModal={setFollowingModal} />}
       {followerModal && <FollowerUsersModal userId={props.pageUserId} setModal={setFollowerModal} />}
