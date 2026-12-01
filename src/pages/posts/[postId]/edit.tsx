@@ -1,5 +1,4 @@
 import type { Props } from "./edit.server.ts";
-import hljs from "highlight.js";
 import { useEffect, useRef, useState } from "react";
 import { PostViewType } from "~/server/db.ts";
 import { api } from "~/client/api.ts";
@@ -51,8 +50,11 @@ function PostEdit(props: { post: PostViewType }) {
   }
 
   useEffect(() => {
-    hljs.highlightAll();
-  });
+    if (!document.querySelector("pre code")) return;
+    void import("~/client/highlight.ts").then(({ highlightCodeBlocks }) => {
+      return highlightCodeBlocks();
+    });
+  }, [sanitizedHtml]);
 
   useEffect(() => {
     if (textarea.current) {
@@ -108,20 +110,24 @@ function PostEdit(props: { post: PostViewType }) {
         <div className="card-body">
           <ul className="nav nav-tabs" style={{ marginBottom: "20px" }}>
             <li className="nav-item">
-              <a
+              <button
+                type="button"
                 className={!preview ? "nav-link active" : "nav-link"}
+                style={{ cursor: "pointer" }}
                 onClick={displayEdit}
               >
                 Edit
-              </a>
+              </button>
             </li>
             <li className="nav-item">
-              <a
+              <button
+                type="button"
                 className={preview ? "nav-link active" : "nav-link"}
+                style={{ cursor: "pointer" }}
                 onClick={() => void displayPreview()}
               >
                 Preview
-              </a>
+              </button>
             </li>
           </ul>
           {!preview &&

@@ -2,6 +2,11 @@ export default function Terms() {
   return (
     <>
       <title>Terms of Service - Leaves</title>
+      <meta
+        name="description"
+        content="Read the Terms of Service for using Leaves, the Markdown microblogging service."
+      />
+      <link rel="canonical" href="https://leaves.chiba.dev/terms" />
       <main className="container">
         <h1>Terms of Service</h1>
         <p>

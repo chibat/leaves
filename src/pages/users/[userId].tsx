@@ -13,18 +13,23 @@ export default function UserPage({
   posts,
   loginUserId,
   title,
+  canonicalUrl,
   rssUrl,
 }: Props) {
   const picture = pageUser?.picture ?? "";
+  const description = pageUser
+    ? `Read posts by ${pageUser.name} on Leaves, a microblog for sharing Markdown.`
+    : title;
   return (
     <>
       <title>{title}</title>
       {pageUser && (
         <>
-          <meta name="description" content={title} />
-          <meta property="og:url" content="https://leaves.chiba.dev/" />
+          <meta name="description" content={description} />
+          <link rel="canonical" href={canonicalUrl} />
+          <meta property="og:url" content={canonicalUrl} />
           <meta property="og:title" content={title} />
-          <meta property="og:description" content={title} />
+          <meta property="og:description" content={description} />
           <meta name="twitter:card" content="summary" />
           <meta name="twitter:site" content="@tomofummy" />
           <meta name="twitter:image" content={picture} />
@@ -225,23 +230,25 @@ function UserPosts(
       <div className="mb-3">
         {following &&
           (following === "0" ? <span className="me-3">0 Following</span> : (
-            <a
-              className="noDecoration me-3"
+            <button
+              type="button"
+              className="btn btn-link noDecoration me-3 p-0"
               onClick={displayFollowingUsers}
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", color: "inherit" }}
             >
               {following} Following
-            </a>
+            </button>
           ))}
         {followers &&
           (followers === "0" ? <span className="me-3">0 Followers</span> : (
-            <a
-              className="noDecoration me-3"
+            <button
+              type="button"
+              className="btn btn-link noDecoration me-3 p-0"
               onClick={displayFollowerUsers}
-              style={{ cursor: "pointer" }}
+              style={{ cursor: "pointer", color: "inherit" }}
             >
               {followers} Follower{followers === "1" ? "" : "s"}
-            </a>
+            </button>
           ))}
         {(loginUserId && props.pageUserId === loginUserId) &&
           <Link className="noDecoration" href="/likes">Likes</Link>}

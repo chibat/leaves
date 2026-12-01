@@ -174,6 +174,10 @@ export function render(markdown: string, opts: RenderOptions = {}): string {
         delete attribs.src;
       }
     }
+    if (tagName === "img") {
+      attribs.loading = "lazy";
+      attribs.decoding = "async";
+    }
     return { tagName, attribs };
   }
 
@@ -190,7 +194,7 @@ export function render(markdown: string, opts: RenderOptions = {}): string {
     allowedTags,
     allowedAttributes: {
       ...sanitizeHtml.defaults.allowedAttributes,
-      img: ["src", "alt", "height", "width", "align"],
+      img: ["src", "alt", "height", "width", "align", "loading", "decoding"],
       video: [
         "src",
         "alt",

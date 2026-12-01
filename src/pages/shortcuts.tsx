@@ -21,8 +21,11 @@ export default function Shortcuts() {
   return (
     <>
       <title>Keyboard Shortcuts - Leaves</title>
-      <meta property="og:url" content="https://leaves.chiba.dev/" />
-      <meta property="og:title" content="Leaves" />
+      <meta name="description" content="Browse keyboard shortcuts for navigating and writing posts on Leaves." />
+      <link rel="canonical" href="https://leaves.chiba.dev/shortcuts" />
+      <meta property="og:url" content="https://leaves.chiba.dev/shortcuts" />
+      <meta property="og:title" content="Keyboard Shortcuts - Leaves" />
+      <meta property="og:description" content="Browse keyboard shortcuts for navigating and writing posts on Leaves." />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@tomofummy" />
       <meta name="twitter:creator" content="@tomofummy" />

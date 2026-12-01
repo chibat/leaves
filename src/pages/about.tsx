@@ -15,8 +15,11 @@ export default function About() {
   return (
     <>
       <title>About - Leaves</title>
-      <meta property="og:url" content="https://leaves.chiba.dev/" />
-      <meta property="og:title" content="Leaves" />
+      <meta name="description" content="Learn about Leaves, a microblogging service for sharing Markdown posts." />
+      <link rel="canonical" href="https://leaves.chiba.dev/about" />
+      <meta property="og:url" content="https://leaves.chiba.dev/about" />
+      <meta property="og:title" content="About - Leaves" />
+      <meta property="og:description" content="Learn about Leaves, a microblogging service for sharing Markdown posts." />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@tomofummy" />
       <meta name="twitter:creator" content="@tomofummy" />

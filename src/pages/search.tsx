@@ -32,8 +32,15 @@ export default function Search({
   return (
     <>
       <title>{title}</title>
+      <meta
+        name="description"
+        content="Search public Markdown posts on Leaves, a microblogging community."
+      />
       <meta property="og:title" content={title} />
-      <meta property="og:description" content={title} />
+      <meta
+        property="og:description"
+        content="Search public Markdown posts on Leaves, a microblogging community."
+      />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@tomofummy" />
       <meta

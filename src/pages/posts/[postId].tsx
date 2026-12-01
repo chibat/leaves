@@ -1,6 +1,5 @@
 import type { Props } from "./[postId].server.ts";
 import { useEffect, useState } from "react";
-import hljs from "highlight.js";
 import Mousetrap from "mousetrap";
 import type { PostViewType } from "~/server/db.ts";
 import { LikeUsersModal } from "~/components/LikeUsersModal.tsx";
@@ -11,19 +10,21 @@ import { formatHydrationSafeDateTime } from "~/common/date_format.ts";
 import { Link, useRouter } from "@void/react";
 
 
-export default function PostPage({ post, postTitle, userId }: Props) {
+export default function PostPage({ post, postTitle, canonicalUrl, userId }: Props) {
+  const description = post
+    ? post.source.replace(/^#+/, "").replaceAll("```", "").trim()
+      .substring(0, 160).replaceAll("\n", " ")
+    : postTitle;
   return (
     <>
       <title>{postTitle}</title>
       {post && (
         <>
-          <meta name="description" content={postTitle} />
-          <meta property="og:url" content="https://leaves.chiba.dev/" />
+          <meta name="description" content={description} />
+          <link rel="canonical" href={canonicalUrl} />
+          <meta property="og:url" content={canonicalUrl} />
           <meta property="og:title" content={postTitle} />
-          <meta
-            property="og:description"
-            content={post.source.replace(/^#+/, "").replaceAll("```", "").trim().substring(0, 1000).replaceAll("\n", " ")}
-          />
+          <meta property="og:description" content={description} />
           <meta name="twitter:card" content="summary" />
           <meta name="twitter:site" content="@tomofummy" />
           <meta name="twitter:image" content={post.picture ?? ""} />
@@ -128,8 +129,11 @@ function PostView(
   }
 
   useEffect(() => {
-    hljs.highlightAll();
-  });
+    if (!document.querySelector("pre code")) return;
+    void import("~/client/highlight.ts").then(({ highlightCodeBlocks }) => {
+      return highlightCodeBlocks();
+    });
+  }, [postSource]);
 
   useEffect(() => {
     if (textarea.current && location.hash === "#comment") {
@@ -248,6 +252,8 @@ function PostView(
                     alt="mdo"
                     width="32"
                     height="32"
+                    loading="lazy"
+                    decoding="async"
                     className="rounded-circle"
                     referrerPolicy="no-referrer"
                   />
@@ -346,9 +352,9 @@ function PostView(
                       {userId === post.user_id &&
                         (
                           <>
-                            <a
-                              href={void (0)}
-                              className="me-2"
+                            <button
+                              type="button"
+                              className="btn btn-link me-2 p-0 border-0"
                               style={{ cursor: "pointer" }}
                               onClick={deletePost}
                             >
@@ -359,7 +365,7 @@ function PostView(
                                 height="20"
                               >
                               </img>
-                            </a>
+                            </button>
                             <Link className="me-2" href={`/posts/${post.id}/edit`}>
                               <img
                                 src="/assets/img/pencil-fill.svg"
@@ -409,9 +415,9 @@ function PostView(
                         </div>
                         {userId === comment.user_id &&
                           (
-                            <a
-                              href={void (0)}
-                              className="ms-2"
+                            <button
+                              type="button"
+                              className="btn btn-link ms-2 p-0 border-0"
                               style={{ cursor: "pointer" }}
                               onClick={() => deleteComment(comment.id)}
                             >
@@ -422,7 +428,7 @@ function PostView(
                                 height="20"
                               >
                               </img>
-                            </a>
+                            </button>
                           )}
                       </div>
                       <div>
@@ -442,7 +448,8 @@ function PostView(
                       <div className="">
                         <ul className="nav nav-tabs">
                           <li className="nav-item">
-                            <a
+                            <button
+                              type="button"
                               className={preview
                                 ? "nav-link"
                                 : "nav-link active"}
@@ -450,10 +457,11 @@ function PostView(
                               onClick={displayEdit}
                             >
                               Edit
-                            </a>
+                            </button>
                           </li>
                           <li className="nav-item">
-                            <a
+                            <button
+                              type="button"
                               className={preview
                                 ? "nav-link active"
                                 : "nav-link"}
@@ -461,7 +469,7 @@ function PostView(
                               onClick={() => void displayPreview()}
                             >
                               Preview
-                            </a>
+                            </button>
                           </li>
                         </ul>
                         {!preview &&

@@ -88,6 +88,7 @@ function Header(
         <img
           src="/assets/img/icon-192x192.png"
           width="39"
+          height="39"
           className="me-2"
           alt="Leaves"
         />
@@ -212,11 +213,10 @@ function Header(
                     </Link>
                   </li>
                   <li className="nav-item dropdown">
-                    <a
-                      className="nav-link dropdown-toggle"
-                      href="#"
+                    <button
+                      type="button"
+                      className="nav-link dropdown-toggle border-0 bg-transparent"
                       id="navbarDropdown"
-                      role="button"
                       data-bs-toggle="dropdown"
                       aria-expanded="false"
                     >
@@ -225,10 +225,12 @@ function Header(
                         alt="mdo"
                         width="32"
                         height="32"
+                        loading="lazy"
+                        decoding="async"
                         className="rounded-circle"
                         referrerPolicy="no-referrer"
                       />
-                    </a>
+                    </button>
                     <ul
                       className="dropdown-menu dropdown-menu-end"
                       aria-labelledby="navbarDropdown"

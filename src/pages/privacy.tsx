@@ -2,6 +2,11 @@ export default function Privacy() {
   return (
     <>
       <title>Privacy Policy - Leaves</title>
+      <meta
+        name="description"
+        content="Read how Leaves collects, uses, and protects information in its Privacy Policy."
+      />
+      <link rel="canonical" href="https://leaves.chiba.dev/privacy" />
       <main className="container">
         <h1>Privacy Policy</h1>
         <p>

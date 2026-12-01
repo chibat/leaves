@@ -1,4 +1,3 @@
-import hljs from "highlight.js";
 import { useEffect, useRef, useState } from "react";
 import Mousetrap from "mousetrap";
 import { Link, useRouter } from "@void/react";
@@ -43,8 +42,11 @@ export default function Posts(props: Props) {
   }, []);
 
   useEffect(() => {
-    hljs.highlightAll();
-  });
+    if (!document.querySelector("pre code")) return;
+    void import("~/client/highlight.ts").then(({ highlightCodeBlocks }) => {
+      return highlightCodeBlocks();
+    });
+  }, [props.posts]);
 
   function registerJumpElements(
     elements: HTMLCollectionOf<Element>,
@@ -163,6 +165,8 @@ function Post(props: {
               alt="mdo"
               width="32"
               height="32"
+              loading="lazy"
+              decoding="async"
               className="rounded-circle"
               referrerPolicy="no-referrer"
             />
@@ -258,9 +262,9 @@ function Post(props: {
             {props.userId === post.user_id &&
               (
                 <div>
-                  <a
-                    href={void (0)}
-                    className="me-2"
+                  <button
+                    type="button"
+                    className="btn btn-link me-2 p-0 border-0"
                     style={{ cursor: "pointer" }}
                     onClick={() => deletePost(post.id)}
                   >
@@ -271,7 +275,7 @@ function Post(props: {
                       height="20"
                     >
                     </img>
-                  </a>
+                  </button>
                   <Link href={`/posts/${post.id}/edit`}>
                     <img
                       src="/assets/img/pencil-fill.svg"

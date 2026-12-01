@@ -4,6 +4,7 @@ import { getPagePosts } from "~/server/page_posts.ts";
 import { selectUser } from "~/server/db.ts";
 
 export const loader = defineHandler(async (c) => {
+  const requestUrl = new URL(c.req.url);
   const session = c.get("leavesSession");
   const userId = c.req.param("userId") ?? "";
   const pageUser = await selectUser(userId);
@@ -16,6 +17,7 @@ export const loader = defineHandler(async (c) => {
     posts,
     loginUserId: session?.user.id,
     title: pageUser ? `${pageUser.name} - Leaves` : "Not Found - Leaves",
+    canonicalUrl: `${requestUrl.origin}${requestUrl.pathname}`,
     rssUrl: `https://leaves.chiba.dev/users/${userId}/rss`,
   };
 });

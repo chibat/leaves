@@ -6,6 +6,7 @@ import { selectPost } from "~/server/db.ts";
 
 export const loader = defineHandler(async (c) => {
   const postId = Number(c.req.param("postId"));
+  const requestUrl = new URL(c.req.url);
   const post = Number.isSafeInteger(postId) && postId > 0
     ? await selectPost(postId)
     : null;
@@ -18,6 +19,7 @@ export const loader = defineHandler(async (c) => {
   return {
     post,
     postTitle: title,
+    canonicalUrl: `${requestUrl.origin}${requestUrl.pathname}`,
     userId: session?.user.id,
   };
 });

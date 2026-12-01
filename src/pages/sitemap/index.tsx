@@ -5,6 +5,11 @@ export default function SitemapUsers({ users }: Props) {
   return (
     <>
       <title>Sitemap Users - Leaves</title>
+      <meta
+        name="description"
+        content="Browse the user directory for public Leaves profiles."
+      />
+      <link rel="canonical" href="https://leaves.chiba.dev/sitemap" />
       <main className="container" style={{ wordBreak: "break-word" }}>
         <h1>Sitemap Users</h1>
         {users.map((user) => (

@@ -11,9 +11,16 @@ export default function Home({ session, posts, title }: Props) {
   return (
     <>
       <title>{title}</title>
-      <meta name="description" content={title} />
+      <meta
+        name="description"
+        content="Leaves is a microblog for sharing Markdown posts, following writers, and joining conversations."
+      />
       <meta property="og:url" content="https://leaves.chiba.dev/" />
       <meta property="og:title" content="Leaves" />
+      <meta
+        property="og:description"
+        content="A microblog for sharing Markdown posts, following writers, and joining conversations."
+      />
       <meta name="twitter:card" content="summary" />
       <meta name="twitter:site" content="@tomofummy" />
       <meta name="twitter:creator" content="@tomofummy" />
@@ -31,6 +38,7 @@ export default function Home({ session, posts, title }: Props) {
                   src="/assets/img/icon-192x192.png"
                   alt="Leaves"
                   width="100"
+                  height="100"
                 />
                 <h1 className="display-5 fw-bold text-body-emphasis">
                   Leaves
@@ -65,6 +73,8 @@ export default function Home({ session, posts, title }: Props) {
                 alt="mdo"
                 width="32"
                 height="32"
+                loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 className="rounded-circle me-2"
               />
