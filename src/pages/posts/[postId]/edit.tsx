@@ -10,7 +10,6 @@ import { Form, useForm, useRouter } from "@void/react";
 export default function EditPost({ post }: Props) {
   return (
     <>
-      <title>{post ? "Edit - Leaves" : "Not Found - Leaves"}</title>
       <main className="container">
         {post
           ? (

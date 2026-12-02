@@ -1,4 +1,4 @@
-import { defineHandler } from "void";
+import { defineHandler, defineHead } from "void";
 import type { InferProps } from "void";
 import { deleteSession, deleteUser } from "~/server/db.ts";
 
@@ -19,3 +19,8 @@ export const actions = {
 };
 
 export type Props = InferProps<typeof loader>;
+
+export const head = defineHead<Props>(() => ({
+  title: "Settings - Leaves",
+  meta: [{ name: "robots", content: "noindex, follow" }],
+}));

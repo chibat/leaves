@@ -1,4 +1,4 @@
-import { defineHandler } from "void";
+import { defineHandler, defineHead } from "void";
 import type { InferProps } from "void";
 import { selectPost, updatePost } from "~/server/db.ts";
 import { z } from "zod";
@@ -41,3 +41,8 @@ export const actions = {
 };
 
 export type Props = InferProps<typeof loader>;
+
+export const head = defineHead<Props>((_c, props) => ({
+  title: props.post ? "Edit - Leaves" : "Not Found - Leaves",
+  meta: [{ name: "robots", content: "noindex, follow" }],
+}));

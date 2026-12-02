@@ -9,7 +9,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   const shared = useShared();
 
   useEffect(() => {
-    void import("~/scripts/copy-code.ts");
+    void import("~/client/copy-code.ts");
   }, []);
 
   return (

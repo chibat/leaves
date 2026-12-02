@@ -9,7 +9,6 @@ import type { GetPostsOutput } from "~/common/types.ts";
 export default function Likes({ loginUserId, posts }: Props) {
   return (
     <>
-      <title>Likes - Leaves</title>
       <main className="container">
         <LikePosts loginUserId={loginUserId} initialPosts={posts} />
       </main>

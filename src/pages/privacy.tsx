@@ -1,7 +1,6 @@
 export default function Privacy() {
   return (
     <>
-      <title>Privacy Policy - Leaves</title>
       <main className="container">
         <h1>Privacy Policy</h1>
         <p>

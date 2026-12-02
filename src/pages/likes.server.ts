@@ -1,4 +1,4 @@
-import { defineHandler } from "void";
+import { defineHandler, defineHead } from "void";
 import type { InferProps } from "void";
 import { getPagePosts } from "~/server/page_posts.ts";
 
@@ -12,3 +12,8 @@ export const loader = defineHandler(async (c) => {
 });
 
 export type Props = InferProps<typeof loader>;
+
+export const head = defineHead<Props>(() => ({
+  title: "Likes - Leaves",
+  meta: [{ name: "robots", content: "noindex, follow" }],
+}));

@@ -1,4 +1,5 @@
 import { Link } from "@void/react";
+import { SITE_URL } from "~/common/constants.ts";
 
 export default function About() {
   const commitHash = import.meta.env.PUBLIC_COMMIT_HASH || "unknown";
@@ -14,16 +15,6 @@ export default function About() {
 
   return (
     <>
-      <title>About - Leaves</title>
-      <meta property="og:url" content="https://leaves.chiba.dev/" />
-      <meta property="og:title" content="Leaves" />
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:site" content="@tomofummy" />
-      <meta name="twitter:creator" content="@tomofummy" />
-      <meta
-        name="twitter:image"
-        content="https://leaves.chiba.dev/assets/img/icon-192x192.png"
-      />
       <main className="container">
         <h1>About</h1>
         <ul>
@@ -35,9 +26,9 @@ export default function About() {
           </li>
           <li>It is a microblog platform that allows you to post in Markdown.</li>
           <li>You can sign in using your Google account.</li>
-          <li><a href="https://leaves.chiba.dev/posts/75">How to write Markdown</a></li>
+          <li><a href={`${SITE_URL}/posts/75`}>How to write Markdown</a></li>
           <li>
-            <a href="https://leaves.chiba.dev/posts/177">
+            <a href={`${SITE_URL}/posts/177`}>
               The site previews YouTube URLs included in your posts.
             </a>
           </li>
@@ -88,7 +79,7 @@ export default function About() {
             </a>
           </li>
           <li><Link href="/shortcuts">Keyboard Shortcuts</Link></li>
-          <li><a href="https://leaves.chiba.dev/posts/227">Leaves CLI</a></li>
+          <li><a href={`${SITE_URL}/posts/227`}>Leaves CLI</a></li>
           <li>
             Build
             <ul>

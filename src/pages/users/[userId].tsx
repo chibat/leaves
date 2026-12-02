@@ -14,27 +14,11 @@ export default function UserPage({
   loginUserId,
   title,
   rssUrl,
+  canonicalUrl,
 }: Props) {
   const picture = pageUser?.picture ?? "";
   return (
     <>
-      <title>{title}</title>
-      {pageUser && (
-        <>
-          <meta name="description" content={title} />
-          <meta property="og:url" content="https://leaves.chiba.dev/" />
-          <meta property="og:title" content={title} />
-          <meta property="og:description" content={title} />
-          <meta name="twitter:card" content="summary" />
-          <meta name="twitter:site" content="@tomofummy" />
-          <meta name="twitter:image" content={picture} />
-          <link
-            rel="alternate"
-            type="application/rss+xml"
-            href={rssUrl}
-          />
-        </>
-      )}
       <main className="container">
         {pageUser
           ? (

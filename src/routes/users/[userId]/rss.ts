@@ -1,6 +1,7 @@
 import { defineHandler } from "void";
 import { getTitle } from "~/server/getTitle.ts";
 import { selectUser, selectUserPost } from "~/server/db.ts";
+import { SITE_URL } from "~/common/constants.ts";
 
 export const GET = defineHandler(async (c) => {
   const userId = c.req.param("userId") ?? "";
@@ -16,13 +17,13 @@ export const GET = defineHandler(async (c) => {
 <rss version="2.0">
   <channel>
     <title>${escapeXml(title)}</title>
-    <link>https://leaves.chiba.dev/users/${escapeXml(userId)}</link>
+    <link>${SITE_URL}/users/${escapeXml(userId)}</link>
     <description>${escapeXml(title)}</description>
-    <image><url>https://leaves.chiba.dev/favicon.ico</url></image>
+    <image><url>${SITE_URL}/favicon.ico</url></image>
     ${posts.map((post) => `
     <item>
       <title>${escapeXml(`${getTitle(post.source)} | ${title}`)}</title>
-      <link>https://leaves.chiba.dev/posts/${post.id}</link>
+      <link>${SITE_URL}/posts/${post.id}</link>
       <pubDate>${new Date(post.created_at).toUTCString()}</pubDate>
       <guid>${post.id}</guid>
       <description>${escapeXml(post.source)}</description>

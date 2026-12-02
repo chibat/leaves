@@ -1,7 +1,6 @@
 export default function Terms() {
   return (
     <>
-      <title>Terms of Service - Leaves</title>
       <main className="container">
         <h1>Terms of Service</h1>
         <p>

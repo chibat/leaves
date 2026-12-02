@@ -4,7 +4,6 @@ import { Link } from "@void/react";
 export default function SitemapUsers({ users }: Props) {
   return (
     <>
-      <title>Sitemap Users - Leaves</title>
       <main className="container" style={{ wordBreak: "break-word" }}>
         <h1>Sitemap Users</h1>
         {users.map((user) => (

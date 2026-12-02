@@ -22,3 +22,17 @@ export function getTitle(text: string) {
   }
   return text.substring(start, end);
 }
+
+export function getDescription(text: string, maxLength = 160) {
+  const description = text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/[#>*_~`]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  return description.length > maxLength
+    ? `${description.substring(0, maxLength - 1).trim()}...`
+    : description;
+}

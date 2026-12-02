@@ -4,7 +4,6 @@ import { Link } from "@void/react";
 export default function Notification({ notifications }: Props) {
   return (
     <>
-      <title>Notification - Leaves</title>
       <main className="container">
         <h1>Notification</h1>
         {notifications.map((notification) => (

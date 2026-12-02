@@ -1,6 +1,11 @@
-import { defineHandler } from "void";
+import { defineHandler, defineHead } from "void";
 import { z } from "zod";
 import { insertPost } from "~/server/db.ts";
+
+export const head = defineHead(() => ({
+  title: "New Post - Leaves",
+  meta: [{ name: "robots", content: "noindex, follow" }],
+}));
 
 export const action = defineHandler.withValidator({
   body: z.object({

@@ -10,17 +10,6 @@ import type { GetPostsOutput } from "~/common/types.ts";
 export default function Home({ session, posts, title }: Props) {
   return (
     <>
-      <title>{title}</title>
-      <meta name="description" content={title} />
-      <meta property="og:url" content="https://leaves.chiba.dev/" />
-      <meta property="og:title" content="Leaves" />
-      <meta name="twitter:card" content="summary" />
-      <meta name="twitter:site" content="@tomofummy" />
-      <meta name="twitter:creator" content="@tomofummy" />
-      <meta
-        name="twitter:image"
-        content="https://leaves.chiba.dev/assets/img/icon-192x192.png"
-      />
       <main className="container">
         {!session?.user && (
           <div className="card mb-3">

@@ -1,4 +1,4 @@
-import { defineHandler } from "void";
+import { defineHandler, defineHead } from "void";
 import type { InferProps } from "void";
 import { selectNotificationsWithUpdate } from "~/server/db.ts";
 
@@ -11,3 +11,8 @@ export const loader = defineHandler(async (c) => {
 });
 
 export type Props = InferProps<typeof loader>;
+
+export const head = defineHead<Props>(() => ({
+  title: "Notification - Leaves",
+  meta: [{ name: "robots", content: "noindex, follow" }],
+}));
