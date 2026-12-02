@@ -333,20 +333,20 @@ function PostView(
                       {userId === post.user_id &&
                         (
                           <>
-                            <a
-                              href={void (0)}
-                              className="me-2"
-                              style={{ cursor: "pointer" }}
+                            <button
+                              type="button"
+                              className="btn btn-link p-0 me-2"
+                              aria-label="Delete post"
                               onClick={deletePost}
                             >
                               <img
                                 src="/assets/img/trash-fill.svg"
-                                alt="Delete"
+                                alt=""
                                 width="20"
                                 height="20"
                               >
                               </img>
-                            </a>
+                            </button>
                             <Link className="me-2" href={`/posts/${post.id}/edit`}>
                               <img
                                 src="/assets/img/pencil-fill.svg"
@@ -396,20 +396,20 @@ function PostView(
                         </div>
                         {userId === comment.user_id &&
                           (
-                            <a
-                              href={void (0)}
-                              className="ms-2"
-                              style={{ cursor: "pointer" }}
+                            <button
+                              type="button"
+                              className="btn btn-link p-0 ms-2"
+                              aria-label="Delete comment"
                               onClick={() => deleteComment(comment.id)}
                             >
                               <img
                                 src="/assets/img/trash-fill.svg"
-                                alt="Delete"
+                                alt=""
                                 width="20"
                                 height="20"
                               >
                               </img>
-                            </a>
+                            </button>
                           )}
                       </div>
                       <div>

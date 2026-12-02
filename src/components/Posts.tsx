@@ -44,7 +44,7 @@ export default function Posts(props: Props) {
 
   useEffect(() => {
     hljs.highlightAll();
-  });
+  }, [props.posts]);
 
   function registerJumpElements(
     elements: HTMLCollectionOf<Element>,
@@ -258,20 +258,20 @@ function Post(props: {
             {props.userId === post.user_id &&
               (
                 <div>
-                  <a
-                    href={void (0)}
-                    className="me-2"
-                    style={{ cursor: "pointer" }}
+                  <button
+                    type="button"
+                    className="btn btn-link p-0 me-2"
+                    aria-label="Delete post"
                     onClick={() => deletePost(post.id)}
                   >
                     <img
                       src="/assets/img/trash-fill.svg"
-                      alt="Delete"
+                      alt=""
                       width="20"
                       height="20"
                     >
                     </img>
-                  </a>
+                  </button>
                   <Link href={`/posts/${post.id}/edit`}>
                     <img
                       src="/assets/img/pencil-fill.svg"

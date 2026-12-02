@@ -88,6 +88,7 @@ function Header(
         <img
           src="/assets/img/icon-192x192.png"
           width="39"
+          height="39"
           className="me-2"
           alt="Leaves"
         />
@@ -195,7 +196,8 @@ function Header(
                           <img
                             alt=""
                             src="/assets/img/bell.png"
-                            width="20px"
+                            width="20"
+                            height="20"
                             className="me-2 me-lg-3"
                           />
                         )}
@@ -204,7 +206,8 @@ function Header(
                           <img
                             alt=""
                             src="/assets/img/bell2.png"
-                            width="20px"
+                            width="20"
+                            height="20"
                             className="me-2 me-lg-3"
                           />
                         )}
