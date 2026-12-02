@@ -9,6 +9,10 @@ pre code {
   padding: 1em;
 }
 
+.markdown-body {
+  padding-bottom: 1rem;
+}
+
 .markdown-body pre code .hljs-built_in {
   color: #a84700;
 }

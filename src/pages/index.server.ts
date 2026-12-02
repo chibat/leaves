@@ -19,7 +19,7 @@ export const head = defineHead<Props>(() => ({
   meta: [
     { name: "description", content: "Leaves - Microblog with Markdown" },
     { property: "og:url", content: `${SITE_URL}/` },
-    { property: "og:title", content: "Leaves" },
+    { property: "og:title", content: "Leaves - Microblog with Markdown" },
     { name: "twitter:card", content: "summary" },
     { name: "twitter:site", content: "@tomofummy" },
     { name: "twitter:creator", content: "@tomofummy" },

@@ -13,7 +13,7 @@ export const head = defineHead<Props>(() => ({
       content: "About Leaves, a Markdown microblog built for sharing posts and discussions.",
     },
     { property: "og:url", content: `${SITE_URL}/about` },
-    { property: "og:title", content: "Leaves" },
+    { property: "og:title", content: "About - Leaves" },
   ],
   link: [{ rel: "canonical", href: `${SITE_URL}/about` }],
 }));
