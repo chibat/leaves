@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+Disallow: /auth
+Disallow: /callback
+Disallow: /following
+Disallow: /likes
+Disallow: /notification
+Disallow: /posts/new
+Disallow: /posts/*/edit
+Disallow: /search
+Disallow: /settings
+
+Sitemap: https://leaves.chiba.dev/sitemap.xml
