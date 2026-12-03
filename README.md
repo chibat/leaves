@@ -70,6 +70,13 @@ npm publish --access public
 - <https://react.dev/>
 
 -------
+## for preview deploy
 ```
 npx wrangler login --device # for Dev Containers
 ```
+
+## deploy
+```
+CLOUDFLARE_API_TOKEN=**** npx void deploy --platform cloudflare
+```
+Cannot run `void cloudflare login` inside a devcontainer
