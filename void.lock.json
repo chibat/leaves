@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "source": {
+    "name": "leaves",
+    "routes": [
+      {
+        "pattern": "leaves.chiba.dev",
+        "custom_domain": true
+      }
+    ],
+    "workers_dev": true,
+    "preview_urls": true
+  },
+  "resolved": {
+    "name": "leaves",
+    "account_id": "c7a29c9bd4c9c6394fca878d17c6a456",
+    "routes": [
+      {
+        "pattern": "leaves.chiba.dev",
+        "custom_domain": true
+      }
+    ],
+    "workers_dev": true,
+    "preview_urls": true
+  },
+  "text": "{\n  \"name\": \"leaves\",\n  \"account_id\": \"c7a29c9bd4c9c6394fca878d17c6a456\",\n  \"routes\": [\n    {\n      \"pattern\": \"leaves.chiba.dev\",\n      \"custom_domain\": true\n    }\n  ],\n  \"workers_dev\": true,\n  \"preview_urls\": true\n}\n"
+}

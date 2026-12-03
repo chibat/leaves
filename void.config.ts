@@ -12,6 +12,9 @@ export default defineConfig({
   },
   cloudflare: {
     name: "leaves",
+    routes: [{ pattern: "leaves.chiba.dev", custom_domain: true }],
+    workers_dev: true,
+    preview_urls: true,
   },
   head: {
     htmlAttrs: { lang: "en" },
