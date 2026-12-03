@@ -38,8 +38,7 @@ export default function About() {
               <li>
                 <a href="https://workers.cloudflare.com/" target="_blank">
                   Cloudflare Workers
-                </a>{" "}
-                (TypeScript at the Edge)
+                </a>
               </li>
               <li><a href="https://supabase.com/" target="_blank">Supabase</a> (Postgres database)</li>
               <li>
@@ -64,18 +63,13 @@ export default function About() {
           <li>
             Modules used
             <ul>
-              <li>See package.json dependencies</li>
+              <li>See <a href="https://github.com/chibat/leaves/blob/main/package.json" target="_blank">package.json</a> dependencies</li>
               <li><a href="https://getbootstrap.com/" target="_blank">Bootstrap</a></li>
             </ul>
           </li>
           <li>
             <a href="https://github.com/chibat/leaves" target="_blank" className="doc">
               Source Code
-            </a>
-          </li>
-          <li>
-            <a href="https://zenn.dev/chiba/articles/md-sns-deno-fresh" target="_blank">
-              Zenn article
             </a>
           </li>
           <li><Link href="/shortcuts">Keyboard Shortcuts</Link></li>
